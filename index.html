@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JanSoochna | Grievance Intelligence Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <div class="logo">
+        <div class="logo-icon">🏛️</div>
+        <div>
+            <h2>JAN SOOCHNA</h2>
+            <p>Grievance Intelligence System</p>
+        </div>
+    </div>
+
+    <div class="header-right">
+        <span>Government of Madhya Pradesh</span>
+        <button class="notification" title="Notifications">🔔</button>
+        <div class="admin">Admin Officer</div>
+    </div>
+</header>
+
+<!-- NAVIGATION -->
+<nav class="navbar">
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    <ul id="navMenu">
+        <li onclick="showPage('dashboard', this)" class="active">Dashboard</li>
+        <li onclick="showPage('grievances', this)">Grievance Management</li>
+        <li onclick="showPage('rootcause', this)">AI Root Cause Analysis</li>
+        <li onclick="showPage('district', this)">District Monitoring</li>
+        <li onclick="showPage('reports', this)">Reports & Analytics</li>
+    </ul>
+</nav>
+
+<main class="container">
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="page active-page">
+
+    <div class="page-heading">
+        <div>
+            <h1>Dashboard Overview</h1>
+            <p>Monitor grievances and identify recurring public service issues.</p>
+        </div>
+        <button class="main-btn" onclick="openModal()">
+            + Register Grievance
+        </button>
+    </div>
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <div class="stat-icon blue">📋</div>
+            <p>Total Grievances</p>
+            <h2 id="totalCount">24850</h2>
+            <small>Registered complaints</small>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon orange">🔁</div>
+            <p>Repeat Complaints</p>
+            <h2>3240</h2>
+            <small>Require attention</small>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon purple">🧠</div>
+            <p>Root Causes Identified</p>
+            <h2>186</h2>
+            <small>AI analysis insights</small>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon red">⏳</div>
+            <p>Pending Actions</p>
+            <h2 id="pendingCount">427</h2>
+            <small>Awaiting action</small>
+        </div>
+
+    </div>
+
+    <!-- DISTRICT-WISE DAILY PERFORMANCE -->
+    <div class="panel daily-performance-panel">
+        <div class="daily-performance-heading">
+            <div>
+                <h3>District-wise Daily Performance</h3>
+                <p class="subtitle">Daily grievance status by district</p>
+            </div>
+            <div class="date-filter">
+                <label for="performanceDate">Select date</label>
+                <input type="date" id="performanceDate" onchange="renderDailyDistrictPerformance()">
+            </div>
+        </div>
+
+        <div class="daily-summary" id="dailySummary">
+            <div class="daily-summary-card">
+                <span>Total Received</span>
+                <strong id="dailyReceived">0</strong>
+            </div>
+            <div class="daily-summary-card solved-summary">
+                <span>Solved</span>
+                <strong id="dailySolved">0</strong>
+            </div>
+            <div class="daily-summary-card pending-summary">
+                <span>Pending</span>
+                <strong id="dailyPending">0</strong>
+            </div>
+            <div class="daily-summary-card">
+                <span>Resolution Rate</span>
+                <strong id="dailyResolutionRate">0%</strong>
+            </div>
+        </div>
+
+        <p class="daily-data-note">
+            Demo data: counts are calculated from the grievance records currently stored in this browser.
+            "Pending" includes Pending and Under Review complaints.
+        </p>
+
+        <div class="table-wrapper">
+            <table class="daily-performance-table">
+                <thead>
+                    <tr>
+                        <th>District</th>
+                        <th>Received Today</th>
+                        <th>Solved</th>
+                        <th>Pending</th>
+                        <th>Resolution Rate</th>
+                    </tr>
+                </thead>
+                <tbody id="dailyDistrictTable"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+
+        <div class="panel">
+            <h3>Department-wise Grievances</h3>
+            <p class="subtitle">Illustrative complaint distribution</p>
+
+            <div class="bar">
+                <label>Water Supply <span>82%</span></label>
+                <div class="progress"><div style="width:82%"></div></div>
+            </div>
+
+            <div class="bar">
+                <label>Road & Infrastructure <span>64%</span></label>
+                <div class="progress"><div style="width:64%"></div></div>
+            </div>
+
+            <div class="bar">
+                <label>Electricity <span>48%</span></label>
+                <div class="progress"><div style="width:48%"></div></div>
+            </div>
+
+            <div class="bar">
+                <label>Public Distribution <span>35%</span></label>
+                <div class="progress"><div style="width:35%"></div></div>
+            </div>
+
+            <div class="bar">
+                <label>Healthcare <span>24%</span></label>
+                <div class="progress"><div style="width:24%"></div></div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>AI Intelligence Alerts</h3>
+            <p class="subtitle">Potential recurring issues</p>
+
+            <div class="alert danger">
+                <h4>⚠ Water Supply Issue</h4>
+                <p>Repeated complaints detected in Bhopal district.</p>
+                <span>High Priority</span>
+            </div>
+
+            <div class="alert warning">
+                <h4>📈 Road Complaints Increasing</h4>
+                <p>Similar complaints reported across multiple areas.</p>
+                <span>Medium Priority</span>
+            </div>
+
+            <div class="alert success">
+                <h4>✓ Intervention Monitoring</h4>
+                <p>Track complaint reduction after department action.</p>
+                <span>Monitoring</span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="panel">
+        <h3>Recent Grievances</h3>
+        <p class="subtitle">Latest registered complaints</p>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Complaint</th>
+                        <th>Department</th>
+                        <th>District</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="recentTable"></tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+
+<!-- GRIEVANCE MANAGEMENT -->
+<section id="grievances" class="page">
+
+    <div class="page-heading">
+        <div>
+            <h1>Grievance Management</h1>
+            <p>Register and monitor public complaints.</p>
+        </div>
+        <button class="main-btn" onclick="openModal()">+ Add Grievance</button>
+    </div>
+
+    <div class="panel">
+
+        <div class="search-row">
+            <input type="text" id="searchInput"
+                placeholder="Search grievance, department or district..."
+                oninput="renderTable()">
+
+            <select id="statusFilter" onchange="renderTable()">
+                <option value="All">All Status</option>
+                <option value="Pending">Pending</option>
+                <option value="Under Review">Under Review</option>
+                <option value="Resolved">Resolved</option>
+            </select>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Grievance ID</th>
+                        <th>Complaint</th>
+                        <th>Department</th>
+                        <th>District</th>
+                        <th>Repeat Count</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="grievanceTable"></tbody>
+            </table>
+        </div>
+
+    </div>
+</section>
+
+<!-- AI ROOT CAUSE -->
+<section id="rootcause" class="page">
+
+    <div class="page-heading">
+        <div>
+            <h1>AI Root Cause Intelligence</h1>
+            <p>Identify recurring problems and recommend preventive actions.</p>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h3>Complaint Analysis</h3>
+        <p class="subtitle">Enter a complaint to view a sample analysis.</p>
+
+        <textarea id="analysisInput"
+            placeholder="Example: Water supply is unavailable every morning in our village..."></textarea>
+
+        <button class="main-btn" onclick="analyzeComplaint()">
+            🧠 Analyze Complaint
+        </button>
+
+        <div id="analysisResult" class="analysis-result">
+            <p>AI analysis results will appear here.</p>
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="panel">
+            <h3>Detected Root Causes</h3>
+            <div class="cause">
+                <b>Water Distribution Failure</b>
+                <p>Repeated complaints related to water supply.</p>
+                <span class="high">High Priority</span>
+            </div>
+            <div class="cause">
+                <b>Infrastructure Maintenance</b>
+                <p>Recurring road damage and repair delays.</p>
+                <span class="medium">Medium Priority</span>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>Preventive Recommendations</h3>
+            <ul class="recommendations">
+                <li>Inspect water distribution pipelines.</li>
+                <li>Review road maintenance schedules.</li>
+                <li>Identify high-frequency complaint locations.</li>
+                <li>Monitor results after interventions.</li>
+            </ul>
+        </div>
+    </div>
+
+</section>
+
+<!-- DISTRICT MONITORING -->
+<section id="district" class="page">
+
+    <div class="page-heading">
+        <div>
+            <h1>District Monitoring</h1>
+            <p>Monitor grievance distribution across Madhya Pradesh.</p>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h3>District-wise Complaint Records</h3>
+        <div id="districtList"></div>
+    </div>
+
+</section>
+
+<!-- REPORTS -->
+<section id="reports" class="page">
+
+    <div class="page-heading">
+        <div>
+            <h1>Reports & Analytics</h1>
+            <p>Review grievance trends and system performance.</p>
+        </div>
+        <button class="main-btn" onclick="window.print()">Print Report</button>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="panel">
+            <h3>Grievance Performance</h3>
+            <p class="subtitle">Illustrative portal indicators</p>
+            <h2>24,850</h2>
+            <p>Total registered grievances</p>
+            <hr>
+            <h2>3,240</h2>
+            <p>Repeat complaints</p>
+            <hr>
+            <h2>186</h2>
+            <p>Identified root causes</p>
+        </div>
+
+        <div class="panel">
+            <h3>System Objectives</h3>
+            <ul class="recommendations">
+                <li>Reduce repeat complaints.</li>
+                <li>Improve service delivery.</li>
+                <li>Identify recurring district-level issues.</li>
+                <li>Track preventive department actions.</li>
+            </ul>
+        </div>
+    </div>
+
+</section>
+
+</main>
+
+<!-- REGISTRATION MODAL -->
+<div class="modal-overlay" id="modal">
+    <div class="modal">
+        <div class="modal-heading">
+            <h2>Register New Grievance</h2>
+            <button onclick="closeModal()">✕</button>
+        </div>
+
+        <form id="grievanceForm">
+
+            <label for="complaint">Complaint Description</label>
+            <textarea id="complaint" required
+                placeholder="Enter complaint details..."></textarea>
+
+            <label for="department">Department</label>
+            <select id="department">
+                <option>Water Supply</option>
+                <option>PWD</option>
+                <option>Electricity</option>
+                <option>Food Department</option>
+                <option>Healthcare</option>
+                <option>Municipal Corporation</option>
+            </select>
+
+            <label for="districtInput">District</label>
+            <select id="districtInput">
+                <option>Bhopal</option>
+                <option>Indore</option>
+                <option>Jabalpur</option>
+                <option>Ujjain</option>
+                <option>Gwalior</option>
+                <option>Sagar</option>
+                <option>Rewa</option>
+            </select>
+
+            <label for="priority">Priority</label>
+            <select id="priority">
+                <option>Low</option>
+                <option selected>Medium</option>
+                <option>High</option>
+            </select>
+
+            <div class="modal-buttons">
+                <button type="button" class="cancel-btn"
+                    onclick="closeModal()">Cancel</button>
+                <button type="submit" class="main-btn">Submit Grievance</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 JanSoochna | Grievance Root-Cause Intelligence System</p>
+    <p>Prototype – Not an official government portal</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
